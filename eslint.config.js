@@ -8,7 +8,7 @@ import { defineConfig } from 'eslint/config'
 export default defineConfig([
   { ignores: ['dist'] },
   {
-    files: ['backend/**/*.js'],
+    files: ['backend/**/*.js', 'api/**/*.js'],
     extends: [js.configs.recommended],
     languageOptions: {
       ecmaVersion: 'latest',

@@ -13,7 +13,7 @@ const Meal = ({ mealImg, name, price, description, meal }) => {
   return (
     <li className="meal-item">
       <article>
-        <img src={`http://localhost:3000/${mealImg}`} alt={name} />
+        <img src={`/${String(mealImg).replace(/^\/+/, "")}`} alt={name} />
         <div>
           <h3>{name}</h3>
           <p className="meal-item-price">{currencyFormatter.format(price)}</p>

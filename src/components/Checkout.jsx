@@ -25,7 +25,7 @@ const Checkout = () => {
     error,
     sendRequest,
     clearData,
-  } = useHttp("http://localhost:3000/orders", requestConfig);
+  } = useHttp("/api/orders", requestConfig);
 
   const hideCheckoutModal = () => {
     hideCheckout();

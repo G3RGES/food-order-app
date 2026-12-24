@@ -78,7 +78,7 @@ export function CartContextProvider({ children }) {
   //console.log(cartContext); //*TESTING
 
   return (
-    <CartContext.Provider value={cartContext}>{children}</CartContext.Provider>
+    <CartContext value={cartContext}>{children}</CartContext>
   );
 }
 

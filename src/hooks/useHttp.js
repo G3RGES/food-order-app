@@ -15,17 +15,19 @@ async function sendHttpRequest(url, config) {
 }
 
 export default function useHttp(url, config, initialData) {
+  const autoFetch = !config || !config.method || config.method === "GET";
   const [data, setData] = useState(initialData);
-  const [isLoading, setIsLoading] = useState(false);
+  // Auto-fetched (GET) requests start in the loading state, so the effect
+  // never needs a synchronous setState to kick loading off.
+  const [isLoading, setIsLoading] = useState(autoFetch);
   const [error, setError] = useState();
 
   function clearData() {
     setData(initialData);
   }
 
-  const sendRequest = useCallback(
-    async function sendRequest(data) {
-      setIsLoading(true);
+  const fetchData = useCallback(
+    async function fetchData(data) {
       try {
         const resData = await sendHttpRequest(url, { ...config, body: data });
         setData(resData);
@@ -37,11 +39,34 @@ export default function useHttp(url, config, initialData) {
     [url, config]
   );
 
+  const sendRequest = useCallback(
+    async function sendRequest(data) {
+      setIsLoading(true);
+      await fetchData(data);
+    },
+    [fetchData]
+  );
+
   useEffect(() => {
-    if ((config && (config.method === "GET" || !config.method)) || !config) {
-      sendRequest();
-    }
-  }, [sendRequest, config]);
+    if (!autoFetch) return;
+    let cancelled = false;
+    sendHttpRequest(url, { ...config })
+      .then((resData) => {
+        if (!cancelled) {
+          setData(resData);
+          setIsLoading(false);
+        }
+      })
+      .catch((error) => {
+        if (!cancelled) {
+          setError(error.message || "Something went wrong!");
+          setIsLoading(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [url, config, autoFetch]);
 
   return {
     data,

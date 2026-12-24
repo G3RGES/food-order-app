@@ -1,18 +1,18 @@
-import { useContext } from "react";
+import { use } from "react";
 import Modal from "./UI/Modal";
 import CartContext from "../store/CartContext";
 import { currencyFormatter } from "./../util/formatting";
 import Button from "./UI/Button";
-import Modalcontext from "../store/ModalContext";
+import ModalContext from "../store/ModalContext";
 import CartItem from "./CartItem";
 
 const Cart = () => {
-  const { items, removeItem, addItem } = useContext(CartContext);
+  const { items, removeItem, addItem } = use(CartContext);
   const cartTotal = items.reduce((totalPrice, item) => {
     return totalPrice + item.price * item.quantity;
   }, 0);
 
-  const { progress, hideCart, showCheckout } = useContext(Modalcontext);
+  const { progress, hideCart, showCheckout } = use(ModalContext);
 
   const hideCartModal = () => {
     hideCart();

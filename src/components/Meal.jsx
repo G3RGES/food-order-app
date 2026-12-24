@@ -1,10 +1,10 @@
-import { useContext } from "react";
+import { use } from "react";
 import { currencyFormatter } from "./../util/formatting";
 import Button from "./UI/Button";
 import CartContext from "../store/CartContext";
 
 const Meal = ({ mealImg, name, price, description, meal }) => {
-  const { addItem } = useContext(CartContext);
+  const { addItem } = use(CartContext);
 
   function addMealToCart() {
     addItem(meal);

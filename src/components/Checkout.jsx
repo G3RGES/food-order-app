@@ -1,10 +1,10 @@
-import { useContext } from "react";
+import { use } from "react";
 import Modal from "./UI/Modal";
 import CartContext from "../store/CartContext";
 import { currencyFormatter } from "../util/formatting";
 import Input from "./UI/Input";
 import Button from "./UI/Button";
-import Modalcontext from "../store/ModalContext";
+import ModalContext from "../store/ModalContext";
 import useHttp from "../hooks/useHttp.js";
 import Error from "./Error.jsx";
 
@@ -16,8 +16,8 @@ const requestConfig = {
 };
 
 const Checkout = () => {
-  const { items, clearCart } = useContext(CartContext);
-  const { hideCheckout, progress } = useContext(Modalcontext);
+  const { items, clearCart } = use(CartContext);
+  const { hideCheckout, progress } = use(ModalContext);
 
   const {
     data,

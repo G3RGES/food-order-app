@@ -1,6 +1,6 @@
 import { createContext, useState } from "react";
 
-const Modalcontext = createContext({
+const ModalContext = createContext({
   progress: "",
   showCart: () => {},
   hideCart: () => {},
@@ -36,8 +36,8 @@ export function ModalContextProvider({ children }) {
   };
 
   return (
-    <Modalcontext.Provider value={modalCtx}>{children}</Modalcontext.Provider>
+    <ModalContext value={modalCtx}>{children}</ModalContext>
   );
 }
 
-export default Modalcontext;
+export default ModalContext;

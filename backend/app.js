@@ -2,9 +2,29 @@ import fs from 'node:fs/promises';
 
 import bodyParser from 'body-parser';
 import express from 'express';
+import { rateLimit } from 'express-rate-limit';
 
 const app = express();
 
+// General limiter for all API traffic (CodeQL: missing rate limiting).
+const apiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 300,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: 'Too many requests, please try again later.' },
+});
+
+// Stricter limiter for order creation (writes to disk, abuse-prone).
+const orderLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: 'Too many orders, please try again later.' },
+});
+
+app.use(apiLimiter);
 app.use(bodyParser.json());
 app.use(express.static('public'));
 
@@ -20,7 +40,7 @@ app.get('/meals', async (req, res) => {
   res.json(JSON.parse(meals));
 });
 
-app.post('/orders', async (req, res) => {
+app.post('/orders', orderLimiter, async (req, res) => {
   const orderData = req.body.order;
 
   if (orderData === null || orderData.items === null || orderData.items.length === 0) {
